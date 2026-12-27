@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dspy-kosa8"
+version = "0.1.0"
+description = "Run DSPy's code interpreters (dspy.RLM, ProgramOfThought, CodeAct) in kosa8 Cloud microVM sandboxes."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "kosa8" }]
+keywords = ["dspy", "rlm", "sandbox", "code-interpreter", "microvm", "kosa8", "agents"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Developers",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Security",
+]
+dependencies = ["dspy>=3.5,<3.6", "kosa8>=0.14.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://kosa8.com"
+Documentation = "https://docs.kosa8.com"
+Source = "https://github.com/kosa8ai/dspy-kosa8"
+
+[tool.hatch.build.targets.wheel]
+packages = ["dspy_kosa8"]
+
+[tool.hatch.build.targets.sdist]
+include = ["dspy_kosa8", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
